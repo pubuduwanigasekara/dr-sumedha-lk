@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { profile } from "@/content/profile";
@@ -13,8 +14,16 @@ import "./globals.css";
 /** The whole site must be prerendered: fail the build if anything becomes request-time. */
 export const ensureStatic = "navigation";
 
+// EN2H web typography: Inter (UI/body) + Inter Tight (display). Google Sans is not licensed for web use.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
+// Material Symbols Outlined, subset to the icons in components/Icon.tsx (3 KB).
+const icons = localFont({
+  src: "../assets/fonts/material-symbols-subset.woff2",
+  variable: "--font-icons",
+  display: "block",
+  weight: "300",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site.url),
@@ -30,25 +39,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f4" },
-    { media: "(prefers-color-scheme: dark)", color: "#15130f" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#191919" },
   ],
 };
 
-/** Design-review helper: ?accent=teal (or burgundy) previews the alternative accent. No effect without JS. */
-const accentPreview = `try{var a=new URLSearchParams(location.search).get("accent");if(a==="teal"||a==="burgundy")document.documentElement.dataset.accent=a}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-accent={profile.site.accent}
-      className={`${inter.variable} ${fraunces.variable}`}
-      suppressHydrationWarning
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: accentPreview }} />
-      </head>
+    <html lang="en" className={`${inter.variable} ${interTight.variable} ${icons.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased">
         <JsonLd data={graph(websiteLd(), personLd())} />
         <Header />

@@ -151,7 +151,6 @@ export interface Profile {
     url: string;
     domainFlag?: Flag;
     locale: string;
-    accent: "burgundy" | "teal";
   };
   identity: Identity;
   contact: Contact;

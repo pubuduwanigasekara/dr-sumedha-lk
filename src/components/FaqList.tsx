@@ -1,18 +1,20 @@
 import type { Faq } from "@/content/types";
+import { Icon } from "./Icon";
 
-/** Native <details>: answers are in the HTML and readable without JS. */
+/** Native <details>: answers are in the HTML and readable without JS. Chevron rotates 180° (EN2H motion). */
 export function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="divide-y divide-line-soft rounded-sm border border-line-soft bg-surface shadow-card">
       {faqs.map((f, i) => (
-        <details key={i} className="group py-2" open={i === 0}>
-          <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 font-serif text-lg font-semibold">
-            <h3 className="font-serif">{f.q}</h3>
-            <span aria-hidden="true" className="text-2xl leading-none text-accent transition-transform group-open:rotate-45 motion-reduce:transition-none">
-              +
-            </span>
+        <details key={i} className="group px-4 sm:px-5" open={i === 0}>
+          <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3">
+            <h3 className="font-sans text-[1.05rem] font-semibold">{f.q}</h3>
+            <Icon
+              name="expand_more"
+              className="shrink-0 text-[22px]! text-muted transition-transform duration-200 group-open:rotate-180"
+            />
           </summary>
-          <p className="pb-4 text-muted">{f.a}</p>
+          <p className="pb-5 text-muted">{f.a}</p>
         </details>
       ))}
     </div>

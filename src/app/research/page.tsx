@@ -38,12 +38,12 @@ function PaperItem({ p }: { p: Paper }) {
         {(p.doi || p.url) && (
           <p className="mt-2 flex flex-wrap gap-x-5">
             {p.doi && (
-              <a href={`https://doi.org/${p.doi}`} className="inline-flex min-h-11 items-center text-accent underline" rel="noopener">
+              <a href={`https://doi.org/${p.doi}`} className="inline-flex min-h-11 items-center link" rel="noopener">
                 DOI: {p.doi}
               </a>
             )}
             {p.url && (
-              <a href={p.url} className="inline-flex min-h-11 items-center text-accent underline" rel="noopener">
+              <a href={p.url} className="inline-flex min-h-11 items-center link" rel="noopener">
                 Journal website
               </a>
             )}
@@ -72,7 +72,7 @@ export default function ResearchPage() {
       <Section id="areas" title="Research areas">
         <ul className="flex flex-wrap gap-2">
           {profile.researchAreas.map((a) => (
-            <li key={a} className="rounded-full border border-line px-3 py-1 text-[0.95rem]">
+            <li key={a} className="rounded-full border border-line-soft bg-surface-high px-4 py-1.5 text-[0.95rem] font-medium">
               {a}
             </li>
           ))}

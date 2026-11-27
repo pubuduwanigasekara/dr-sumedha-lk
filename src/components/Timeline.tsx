@@ -16,12 +16,14 @@ export function Timeline({ roles }: { roles: Role[] }) {
   return (
     <ol className="relative border-l border-line pl-6">
       {[...roles].reverse().map((r, i) => (
-        <li key={i} className="relative pb-8 last:pb-0">
+        <li key={i} className="relative pb-9 last:pb-0">
           <span
             aria-hidden="true"
-            className={`absolute -left-[31px] top-1.5 size-3.5 rounded-full border-2 border-accent ${r.end === "present" ? "bg-accent" : "bg-bg"}`}
+            className={`absolute -left-[31px] top-1.5 size-3.5 rounded-full border-2 ${
+              r.end === "present" ? "border-accent bg-accent" : "border-line-active bg-surface"
+            }`}
           />
-          <p className="text-sm text-muted tabular-nums">
+          <p className="text-sm font-medium tabular-nums text-muted">
             <When role={r} />
           </p>
           <h3 className="mt-1 font-sans text-lg font-semibold">{r.title}</h3>

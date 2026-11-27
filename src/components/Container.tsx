@@ -1,6 +1,10 @@
 import type { ReactNode } from "react";
 
-/** 720px for reading, 1100px for grids. 16px gutter on phones. */
+/** 720px reading column, 1076px content max (EN2H layout). 16px gutters on phones. */
 export function Container({ wide = false, className = "", children }: { wide?: boolean; className?: string; children: ReactNode }) {
-  return <div className={`mx-auto w-full px-4 sm:px-6 ${wide ? "max-w-[1100px]" : "max-w-[720px]"} ${className}`}>{children}</div>;
+  return (
+    <div className={`mx-auto w-full px-4 sm:px-6 lg:px-10 ${wide ? "max-w-[1156px]" : "max-w-[800px]"} ${className}`}>
+      {children}
+    </div>
+  );
 }

@@ -6,7 +6,7 @@ export function Monogram({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex size-9 items-center justify-center rounded-md bg-accent font-serif text-[0.95rem] font-semibold tracking-tight text-on-accent ${className}`}
+      className={`inline-flex size-9 items-center justify-center rounded-sm bg-primary font-display text-[0.9rem] font-semibold tracking-[-0.02em] text-on-primary ${className}`}
     >
       SJ
     </span>
@@ -15,17 +15,17 @@ export function Monogram({ className = "" }: { className?: string }) {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur supports-[backdrop-filter]:bg-bg/80">
+    <header className="sticky top-0 z-40 border-b border-line-soft bg-bg/85 backdrop-blur-md">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-3 focus:py-2"
       >
         Skip to content
       </a>
-      <nav aria-label="Main" className="relative mx-auto flex h-16 max-w-[1100px] items-center justify-between px-4 sm:px-6">
+      <nav aria-label="Main" className="relative mx-auto flex h-16 max-w-[1156px] items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link href="/" className="flex min-h-11 items-center gap-3 no-underline">
           <Monogram />
-          <span className="font-serif text-lg font-semibold leading-none">{profile.identity.shortName}</span>
+          <span className="font-display text-[1.05rem] font-semibold tracking-[-0.01em]">{profile.identity.shortName}</span>
         </Link>
         <DesktopNav />
         <MobileNav />

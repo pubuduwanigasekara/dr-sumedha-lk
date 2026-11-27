@@ -29,7 +29,7 @@ export default function AboutPage() {
             src={photo}
             alt={identity.photo.alt}
             sizes="(min-width: 640px) 224px, calc(100vw - 32px)"
-            className="h-auto w-full rounded-xl shadow-[0_12px_30px_-14px_rgb(28_28_30/0.35)]"
+            className="h-auto w-full rounded-md border border-line-soft shadow-float"
           />
           <figcaption className="mt-2 text-sm text-muted">{identity.fullName}</figcaption>
         </figure>

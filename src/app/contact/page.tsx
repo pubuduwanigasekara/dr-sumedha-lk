@@ -62,13 +62,13 @@ export default function ContactPage() {
           ))}
           {phone && (
             <p className="mt-3">
-              <a href={`tel:${phone.replace(/\s/g, "")}`} className="text-accent underline">
+              <a href={`tel:${phone.replace(/\s/g, "")}`} className="link">
                 {phone}
               </a>
             </p>
           )}
           <p className="mt-3">
-            <a href={contact.official.url} className="inline-flex min-h-11 items-center text-accent underline" rel="noopener">
+            <a href={contact.official.url} className="inline-flex min-h-11 items-center link" rel="noopener">
               {identity.worksFor.name} website
             </a>
           </p>

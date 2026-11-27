@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Icon } from "./Icon";
 
 export function CopyCitationButton({ text }: { text: string }) {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
@@ -17,12 +18,9 @@ export function CopyCitationButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex min-h-11 items-center gap-2 rounded-md border border-line px-3 text-sm font-medium text-ink hover:border-accent hover:text-accent"
+      className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-line bg-surface px-3 text-sm font-medium text-ink shadow-xs transition-colors duration-150 hover:bg-hover"
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75">
-        <rect x="9" y="9" width="11" height="11" rx="2" />
-        <path d="M5 15V6a2 2 0 0 1 2-2h9" />
-      </svg>
+      <Icon name={state === "copied" ? "check" : "content_copy"} className="text-[18px]!" />
       <span aria-live="polite">{state === "copied" ? "Copied" : state === "error" ? "Copy failed" : "Copy citation"}</span>
     </button>
   );

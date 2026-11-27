@@ -31,8 +31,6 @@ export const profile: Profile = {
       note: "Custom domain (e.g. drsumedha.lk). Set NEXT_PUBLIC_SITE_URL in Vercel.",
     },
     locale: "en-LK",
-    // Default accent. Preview the alternative with ?accent=teal on any page.
-    accent: "burgundy",
   },
 
   identity: {
@@ -295,6 +293,12 @@ export const profile: Profile = {
       detail: "Biology and Science in English and Sinhala medium.",
     },
     {
+      title: "Provincial Teacher Trainer (English Medium Science)",
+      organisation: "Western Province",
+      start: "2004-06-30",
+      end: "present",
+    },
+    {
       title: "Deputy Principal (SLEAS)",
       organisation: "D.S. Senanayake College",
       location: "Colombo 07",
@@ -358,7 +362,7 @@ export const profile: Profile = {
       year: 2018,
       isbn: "978-955-8122-15-0",
       inLanguage: "si",
-      flags: [{ status: "CONFIRM", note: "Sinhala spelling of book 1 title" }],
+      flags: [{ status: "CONFIRM", note: "Book 1 title: confirm Sinhala spelling, and romanization (CV: \"Pasala ViduhalPatiniyakage Asen\"; brief: \"Pasala Viduhalpathiniyakage Asin\")" }],
     },
     {
       titleSi: "නොදුටු පාසල",

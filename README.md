@@ -5,6 +5,20 @@ Static Next.js 16 (App Router) site. No backend, database or CMS.
 **All content lives in [`src/content/profile.ts`](src/content/profile.ts).** Pages, JSON-LD, `llms.txt`,
 `llms-full.txt`, the sitemap and OG image are all generated from it.
 
+## Design system
+
+Styled with the [EN2H Design System](https://github.com/entwoh/our-design-system). Its foundations apply here
+via the web-screen implementation in `operational-dashboards/tokens.css`:
+
+- **Tokens:** `src/app/globals.css` maps EN2H tokens (light + dark) to Tailwind names (`bg`, `ink`, `muted`,
+  `line`, `accent`, `accent-soft`, `accent-ink`, `primary`, `link`). Use those names, never raw hex.
+- **Type:** Inter (body) + Inter Tight (display) via `next/font`. Google Sans is not licensed for web use.
+- **Icons:** Material Symbols Outlined (wght 300), self-hosted subset in `src/assets/fonts/`. Allowed names are
+  listed in `src/components/Icon.tsx`. To add one, regenerate the subset from Google Fonts with `icon_names=`.
+- **Motion:** hero word reveal on the home headline, one signature glow per page (home CTA). Both respect
+  `prefers-reduced-motion`; phones get the lighter variants.
+- Primary buttons are EN2H Black; Light Purple `#F5EDFF` for chips and callouts; links are Link Blue, underlined.
+
 ## Commands
 
 ```bash
@@ -21,7 +35,6 @@ npm run lint
 - Contact details: set `contact.email` / `contact.phone` **and** flip `contact.publish.email` / `.phone` to `true`.
 - Profile links (`identity.sameAs`): replace each flag with the URL; they flow into `Person.sameAs` JSON-LD.
 - Photo: `src/assets/sumedha-jayaweera.jpg` (hero, About). OG crop: `src/assets/og-crop.jpg`.
-- Accent colour: `site.accent` (`"burgundy"` | `"teal"`). Preview either on any page with `?accent=teal`.
 - Welcome note on Home is a first-person **draft**. Confirm the wording, then set `bio.welcomeNote.draft = false`.
 
 ## Deploy on Vercel

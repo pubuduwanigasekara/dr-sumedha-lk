@@ -34,7 +34,7 @@ export default function GlobalPage() {
         <ul className="space-y-6">
           {profile.programmes.map((x) => (
             <li key={x.title + x.host} className="grid gap-1 sm:grid-cols-[9rem_1fr] sm:gap-6">
-              <p className="text-sm font-medium tracking-wide text-accent uppercase sm:pt-1">{x.country}</p>
+              <p className="text-xs font-medium tracking-[0.04em] text-muted uppercase sm:pt-1.5">{x.country}</p>
               <div>
                 <h3 className="font-sans text-lg font-semibold">{x.title}</h3>
                 <p className="text-muted">

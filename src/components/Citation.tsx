@@ -1,11 +1,12 @@
 import { type Segment, toPlain } from "@/lib/citation";
 import { CopyCitationButton } from "./CopyCitationButton";
 
+/** EN2H callout: Light Purple block, bold label, no border. */
 export function Citation({ segments }: { segments: Segment[] }) {
   return (
-    <div className="mt-4 rounded-lg bg-accent-soft/50 p-4">
+    <div className="mt-4 rounded-sm bg-accent-soft p-4 sm:p-5">
       <p className="text-[0.95rem] leading-relaxed">
-        <span className="sr-only">Citation (APA): </span>
+        <strong className="font-semibold">Cite (APA): </strong>
         {segments.map((s, i) => (s.italic ? <i key={i}>{s.text}</i> : <span key={i}>{s.text}</span>))}
       </p>
       <div className="mt-3">
