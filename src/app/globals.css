@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. One accent only.
+ * Default: burgundy. Preview teal with ?accent=teal (sets data-accent on <html>),
+ * or make it permanent by changing `site.accent` in src/content/profile.ts.
+ * All text/background pairs below meet WCAG 2.1 AA (≥ 4.5:1).
+ */
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #1c1c1e;
+  --muted: #5f5f64; /* #6B6B70 from the brief, darkened slightly so small text clears 4.5:1 on ivory */
+  --line: #e7e1d6;
+  --accent: #7a1f2b;
+  --accent-soft: #f3e6e7;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+:root[data-accent="teal"] {
+  --accent: #1f5e5b;
+  --accent-soft: #e2efed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15130f;
+    --surface: #1d1a16;
+    --ink: #f2eee7;
+    --muted: #b1aba1;
+    --line: #322d26;
+    --accent: #e39aa4;
+    --accent-soft: #33201f;
+    --on-accent: #1c1c1e;
+    color-scheme: dark;
+  }
+  :root[data-accent="teal"] {
+    --accent: #85c9c2;
+    --accent-soft: #1b2e2c;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+@media (min-width: 768px) {
+  body {
+    font-size: 1.125rem; /* 18px */
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* Hide the default disclosure triangle on <summary> menus */
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
